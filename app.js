@@ -428,7 +428,7 @@ check.onchange=()=>{
   start.removeAttribute("aria-busy");
   challenge.hidden=false;
   shuffle();
- },3000);
+ },2000);
 };
 document.querySelector("#reload").onclick=shuffle;
 document.querySelector("#verify").onclick=()=>{
