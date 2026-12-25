@@ -126,23 +126,96 @@ function poster(n,ink,accent,bg){
  return `<g transform="rotate(${angle} 450 310)">${art}</g>`;
 }
 
-let index=0;
+// Static cartoon portrait, centered at (0,0).
+function portrait(n){
+ const ears=[-1,1].map(s=>`<g transform="scale(${s} 1)">
+ <ellipse cx="101" cy="-42" rx="68" ry="79" fill="#b76a35"/>
+ <ellipse cx="105" cy="-42" rx="52" ry="64" fill="#ffb1a6"/>
+ </g>`).join("");
+ const gaze=[-6,6,0,5,-5][n%5];
+ return `<g stroke="#271711" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ ${ears}
+ <path fill="#b76a35" d="M-84 12Q-98-74-27-89L-41-102L-8-94L-17-112Q10-105 17-90Q89-83 84 12C139 66 59 113 0 113S-139 66-84 12Z"/>
+ <path fill="#ffe0ae" stroke="none" d="M0 21C-79-25-133 75-34 89Q0 132 34 89C133 75 79-25 0 21"/>
+ ${[-1,1].map(s=>`<g transform="scale(${s} 1)">
+ <path fill="none" d="M13-57Q33-80 51-60M49 31L121 16M51 41L127 47M50 51L108 75"/>
+ ${n===1&&s===1?'<path d="M12 0Q30-24 48 0" fill="none" stroke-width="7"/>':`<ellipse cx="27" cy="-11" rx="20" ry="39" fill="#fffbe5" stroke-width="2"/>
+ <ellipse cx="${26+s*gaze}" cy="-3" rx="11" ry="25" fill="#201713"/>
+ <ellipse cx="${23+s*gaze}" cy="-14" rx="4" ry="8" fill="white" stroke="none"/>`}
+ </g>`).join("")}
+ <path fill="#211411" d="M-18 15C-19 3 19 3 18 15Q0 41-18 15Z"/>
+ <ellipse cx="-7" cy="12" rx="5" ry="2" fill="white" stroke="none"/>
+ <path fill="#431512" d="M-50 47Q0 68 50 44Q4 141-50 47Z"/>
+ <path fill="#ff7064" stroke="none" d="M-24 76Q-15 64 0 71Q14 64 22 76Q0 99-24 76"/>
+ <path fill="none" d="M-57 53Q-56 43-45 42M43 40Q54 38 57 48"/>
+ ${n===5?'<path fill="#1b1727" d="M-68-33H68Q62 25 11 8L0-16L-11 8Q-62 25-68-33Z"/>':''}
+ ${n===8?'<path fill="#ffcf27" d="M-53-80L-71-149L-26-118L0-168L26-118L71-149L53-80Z"/>':''}
+ </g>`;
+}
+
+const specials=[
+ ["#ffcf35","#281608","#fff3ad","WANTED","LAST SEEN NEAR THE CHEDDAR"],
+ ["#f9adc7","#47122a","#fff6dc","★ ★ ★ ★ ★","FIVE STARS FOR BAD BEHAVIOR"],
+ ["#17354d","#fff6d5","#dd3544","BREAKING NEWS","TOM WAS RIGHT ALL ALONG"],
+ ["#fff4df","#9d2422","#ffd8b2","EXHIBIT A","THE CRUMBS DON’T LIE"],
+ ["#251c48","#fffab0","#8051cc","COSMIC FORECAST","MERCURY IS IN RETROGRADE AGAIN"],
+ ["#aff3de","#132839","#fffdde","TOP SECRET","OPERATION STOLEN CHEESE"],
+ ["#ff6038","#221407","#ffda41","PUBLIC WARNING","DO NOT LEAVE SNACKS UNATTENDED"],
+ ["#f7f4df","#1b1a1c","#dad8bd","OFFICIAL RESULTS","9 OUT OF 9 CATS AGREE"],
+ ["#501833","#ffe6a1","#9d3558","ROYAL DECREE","KING OF THE MOUSE HOLES"],
+ ["#172319","#abff73","#355339","SCAN COMPLETE","BADNESS LEVEL    999%"]
+];
+function special(n){
+ const [,ink,accent,heading,punch]=specials[n];
+ const label=(str,x,y,size,width,font="Arial")=>
+  `<text x="${x}" y="${y}" textLength="${width}" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="${size}" font-family="${font}" font-weight="900" fill="currentColor">${str}</text>`;
+ const side=n%3===2, x=side?222:450;
+ const badge=[
+ '<path d="M-203-120H203V120H-203Z"/>',
+ '<path d="M0 148C-400-70-100-228 0-110C100-228 400-70 0 148"/>',
+ '<circle r="185"/>',
+ '<rect x="-189" y="-138" width="378" height="276" stroke="currentColor" stroke-width="6"/>',
+ '<ellipse rx="265" ry="97" transform="rotate(-12)"/><circle r="140"/>',
+ '<rect x="-180" y="-180" width="360" height="360" rx="60"/>',
+ '<path d="M0-154L238 145H-238Z"/>',
+ '<circle r="145" stroke="currentColor" stroke-width="6" stroke-dasharray="7 8"/>',
+ '<circle r="191"/>',
+ '<path stroke="currentColor" stroke-width="7" fill="none" d="M-205-65V-135H-135M135-135H205V-65M205 65V135H135M-135 135H-205V65"/>'
+ ][n];
+ const font=["Georgia","Arial","monospace"][n%3];
+ return `<g stroke="${ink}" fill="none" stroke-width="5">
+ <path d="M38 99H862M38 515H862" stroke-dasharray="${n%2?'14 8':'none'}"/></g>
+ ${label(heading,450,77,68,heading.length*40,font)}
+ <g transform="translate(${x} ${side?310:249}) rotate(${(n%5-2)*5}) scale(${side?.98:.84})" fill="${accent}">${badge}${portrait(n)}</g>
+ ${side?label("Jerry",643,290,164,399,font)+label("is bad",643,432,147,405,font):label(n%2?"Jerry is bad":"JERRY IS BAD",450,486,115,807,font)}
+ ${label(punch,450,576,39,punch.length*24,"monospace")}`;
+}
+
+// Insert a special at positions 4, 10, 16, ... without changing the original sequence.
+const deck=palettes.map((colors,i)=>({colors:colors.split(" "),i}));
+specials.forEach((colors,n)=>deck.splice(3+n*6,0,{colors,n}));
+let index=0, advances=0;
 function show(next){
- index=(next+palettes.length)%palettes.length;
- const [bg,ink,accent]=palettes[index].split(" ");
+ index=(next+deck.length)%deck.length;
+ const {colors:[bg,ink,accent],i,n}=deck[index];
  stage.style.setProperty("--bg",bg);
  stage.style.setProperty("--ink",ink);
- counter.innerHTML=String(index+1).padStart(2,"0")+" <i>/</i> 50";
- title.innerHTML=`<svg aria-hidden="true" viewBox="0 0 900 620">${index?poster(index-1,ink,accent,bg):sticker()}</svg>`;
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+ counter.innerHTML=String(index+1).padStart(2,"0")+" <i>/</i> "+deck.length;
+ const art=n!==undefined?special(n):i?poster(i-1,ink,accent,bg):sticker();
+ title.innerHTML=`<svg aria-hidden="true" viewBox="0 0 900 620">${art}</svg>`;
+ if(n===undefined && !matchMedia("(prefers-reduced-motion: reduce)").matches)
    title.animate([{transform:"scale(.94)",opacity:.6},{transform:"scale(1)",opacity:1}],{duration:190,easing:"ease-out"});
 }
-stage.onclick=e=>{if(!button.contains(e.target)) show(index+1)};
+function advance(step){
+ if(++advances===3) document.querySelector("footer").remove();
+ show(index+step);
+}
+stage.onclick=e=>{if(!button.contains(e.target)) advance(1)};
 document.onkeydown=e=>{
  if(e.target===button && ["Enter"," "].includes(e.key)) return;
  if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){
    e.preventDefault();
-   show(index+(e.key==="ArrowLeft"?-1:1));
+   advance(e.key==="ArrowLeft"?-1:1);
  }
 };
 function syncButton(){
