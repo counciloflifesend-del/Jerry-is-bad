@@ -1,23 +1,17 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jerry Is Bad</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <main id="stage" class="stage poster" aria-live="polite" tabindex="0">
-      <p class="sr-only">Press space, enter, or click anywhere to show another random Jerry is bad page.</p>
-      <button id="fullscreenButton" class="fullscreen-button" type="button" aria-label="Enter fullscreen">
-        <span class="fullscreen-icon fullscreen-icon-enter" aria-hidden="true"></span>
-        <span id="fullscreenButtonText" class="fullscreen-button-text" aria-hidden="true">Full</span>
-      </button>
-      <section class="message-wrap" aria-label="Random Jerry verdict">
-        <p id="message" class="message"></p>
-      </section>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jerry is bad</title>
+<link rel="stylesheet" href="styles.css">
+<main>
+  <output aria-live="polite"></output>
+  <button aria-label="Enter fullscreen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/></svg>
+    <span>Fullscreen</span>
+  </button>
+  <h1 aria-label="Jerry is bad"></h1>
+  <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l13 5-6 2-2 6z M5 5L3 3 M10 4V1 M4 10H1 M6 14l-2 2 M14 6l2-2"/></svg>Click anywhere to continue</footer>
+</main>
+<script src="app.js"></script>
 </html>

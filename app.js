@@ -1,792 +1,167 @@
-const options = [
-  {
-    note: "Breaking news",
-    lines: ["Jerry", "is bad"],
-    kicker: "front-page confirmed",
-    fontFamily: "Georgia, 'Times New Roman', serif",
-    foreground: "#101010",
-    background: "#f3ead7",
-    accent: "#b21f2d",
-    styleClass: "newspaper",
-    layout: "layout-center",
-    lineColors: ["#111111", "#b21f2d"]
-  },
-  {
-    note: "Courtroom verdict",
-    lines: ["The verdict:", "Jerry bad"],
-    kicker: "case closed",
-    fontFamily: "Baskerville, Georgia, serif",
-    foreground: "#2b2118",
-    background: "#f7e1b5",
-    accent: "#8d5524",
-    styleClass: "court",
-    layout: "layout-top-left",
-    lineColors: ["#2b2118", "#a44a3f"]
-  },
-  {
-    note: "Report card",
-    lines: ["Jerry gets", "an F"],
-    kicker: "in being good",
-    fontFamily: "'Trebuchet MS', Verdana, sans-serif",
-    foreground: "#0b3954",
-    background: "#e9f5db",
-    accent: "#ff595e",
-    styleClass: "report",
-    layout: "layout-bottom-right",
-    lineColors: ["#0b3954", "#ff595e"]
-  },
-  {
-    note: "Weather alert",
-    lines: ["100% chance", "of bad Jerry"],
-    kicker: "bring an umbrella",
-    fontFamily: "Verdana, Geneva, sans-serif",
-    foreground: "#f8fbff",
-    background: "#174c77",
-    accent: "#ffd166",
-    styleClass: "weather",
-    layout: "layout-left-rail",
-    lineColors: ["#f8fbff", "#ffd166"]
-  },
-  {
-    note: "Science-ish result",
-    lines: ["Jerry failed", "the good test"],
-    kicker: "peer reviewed by snacks",
-    fontFamily: "'Courier New', Courier, monospace",
-    foreground: "#d8f3dc",
-    background: "#081c15",
-    accent: "#52b788",
-    styleClass: "arcade",
-    layout: "layout-right-rail",
-    lineColors: ["#95ffb8", "#fff275"]
-  },
-  {
-    note: "Official certificate",
-    lines: ["Certified", "bad Jerry"],
-    kicker: "embossed for emphasis",
-    fontFamily: "Georgia, 'Times New Roman', serif",
-    foreground: "#4a2618",
-    background: "#fff1cf",
-    accent: "#d4a017",
-    styleClass: "serif",
-    layout: "layout-card",
-    lineColors: ["#4a2618", "#b21f2d"]
-  },
-  {
-    note: "Tiny memo",
-    lines: ["Memo:", "Jerry is bad"],
-    kicker: "but huge where it counts",
-    fontFamily: "'Courier New', Courier, monospace",
-    foreground: "#22223b",
-    background: "#f2e9e4",
-    accent: "#c9ada7",
-    styleClass: "receipt",
-    layout: "layout-narrow",
-    lineColors: ["#22223b", "#9a031e"]
-  },
-  {
-    note: "No notes",
-    lines: ["Jerry bad.", "No notes."],
-    kicker: "final answer",
-    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
-    foreground: "#f1faee",
-    background: "#1d3557",
-    accent: "#e63946",
-    styleClass: "label",
-    layout: "layout-center",
-    lineColors: ["#f1faee", "#e63946"]
-  },
-  {
-    note: "Mascot energy",
-    lines: ["Badness mascot:", "Jerry"],
-    kicker: "wearing a tiny sash",
-    fontFamily: "Futura, Trebuchet MS, Arial, sans-serif",
-    foreground: "#001219",
-    background: "#94d2bd",
-    accent: "#ee9b00",
-    styleClass: "comic",
-    layout: "layout-diagonal",
-    lineColors: ["#001219", "#ae2012"]
-  },
-  {
-    note: "Opposite day failed",
-    lines: ["Jerry is", "not good"],
-    kicker: "still bad",
-    fontFamily: "Gill Sans, Gill Sans MT, Calibri, sans-serif",
-    foreground: "#fff",
-    background: "#540b0e",
-    accent: "#e09f3e",
-    styleClass: "poster",
-    layout: "layout-top-right",
-    lineColors: ["#ffffff", "#ffba08"]
-  },
-  {
-    note: "Loading complete",
-    lines: ["Badness", "installed"],
-    kicker: "user: Jerry",
-    fontFamily: "'Courier New', Courier, monospace",
-    foreground: "#caffbf",
-    background: "#03071e",
-    accent: "#80ffdb",
-    styleClass: "neon",
-    layout: "layout-bottom-left",
-    lineColors: ["#caffbf", "#ff006e"]
-  },
-  {
-    note: "Proudly not good",
-    lines: ["Jerry:", "bad today"],
-    kicker: "and possibly Tuesday",
-    fontFamily: "Verdana, Geneva, sans-serif",
-    foreground: "#1b1b1e",
-    background: "#f4d35e",
-    accent: "#ee964b",
-    styleClass: "chunky",
-    layout: "layout-split",
-    lineColors: ["#1b1b1e", "#9d0208"]
-  },
-  {
-    note: "Deluxe edition",
-    lines: ["Jerry is bad"],
-    kicker: "now in louder colors",
-    fontFamily: "Gill Sans, Gill Sans MT, Calibri, sans-serif",
-    foreground: "#001d3d",
-    background: "#ffc300",
-    accent: "#003566",
-    styleClass: "comic",
-    layout: "layout-huge",
-    lineColors: ["#d00000"]
-  },
-  {
-    note: "Headline worthy",
-    lines: ["Jerry is bad", "enough for ink"],
-    kicker: "extra extra",
-    fontFamily: "Georgia, 'Times New Roman', serif",
-    foreground: "#191919",
-    background: "#faf3dd",
-    accent: "#c1121f",
-    styleClass: "newspaper",
-    layout: "layout-wide",
-    lineColors: ["#191919", "#c1121f"]
-  },
-  {
-    note: "Bad-o-meter",
-    lines: ["Needle points", "at Jerry"],
-    kicker: "bad reading detected",
-    fontFamily: "Impact, Haettenschweiler, 'Arial Black', sans-serif",
-    foreground: "#edf6f9",
-    background: "#006d77",
-    accent: "#ffddd2",
-    styleClass: "weather",
-    layout: "layout-tilt-left",
-    lineColors: ["#edf6f9", "#ffddd2"]
-  },
-  {
-    note: "Emergency bulletin",
-    lines: ["Jerry is bad"],
-    kicker: "remain playful",
-    fontFamily: "'Arial Black', Arial, sans-serif",
-    foreground: "#ffffff",
-    background: "#ba181b",
-    accent: "#fdf0d5",
-    styleClass: "warning",
-    layout: "layout-warning-strip",
-    lineColors: ["#ffffff"]
-  },
-  {
-    note: "Approximately 50 ways",
-    lines: ["Jerry.exe", "bad output"],
-    kicker: "this is one",
-    fontFamily: "Menlo, Monaco, Consolas, monospace",
-    foreground: "#00f5d4",
-    background: "#240046",
-    accent: "#ff006e",
-    styleClass: "arcade",
-    layout: "layout-terminal",
-    lineColors: ["#00f5d4", "#fee440"]
-  },
-  {
-    note: "Chart says",
-    lines: ["Jerry scores", "zero good"],
-    kicker: "bars agree",
-    fontFamily: "Verdana, Geneva, sans-serif",
-    foreground: "#0f172a",
-    background: "#e0f2fe",
-    accent: "#0284c7",
-    styleClass: "report",
-    layout: "layout-bottom-band",
-    lineColors: ["#0f172a", "#fb8500"]
-  },
-  {
-    note: "Spoiler alert",
-    lines: ["Plot twist:", "Jerry bad"],
-    kicker: "no twist actually",
-    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
-    foreground: "#03045e",
-    background: "#90e0ef",
-    accent: "#00b4d8",
-    styleClass: "label",
-    layout: "layout-top-band",
-    lineColors: ["#03045e", "#d00000"]
-  },
-  {
-    note: "Cursive confirms",
-    lines: ["Jerry is", "bad in cursive"],
-    kicker: "fancy but firm",
-    fontFamily: "Snell Roundhand, Brush Script MT, cursive",
-    foreground: "#5a189a",
-    background: "#f8f7ff",
-    accent: "#ffafcc",
-    styleClass: "serif",
-    layout: "layout-wave",
-    lineColors: ["#5a189a", "#ff006e"]
-  },
-  {
-    note: "Vibe check",
-    lines: ["Jerry did not", "pass"],
-    kicker: "the vibe check",
-    fontFamily: "Futura, Trebuchet MS, Arial, sans-serif",
-    foreground: "#fefae0",
-    background: "#283618",
-    accent: "#dda15e",
-    styleClass: "stamp",
-    layout: "layout-stamp",
-    lineColors: ["#fefae0", "#dda15e"]
-  },
-  {
-    note: "Chat update",
-    lines: ["Goodness", "left the chat"],
-    kicker: "Jerry stayed",
-    fontFamily: "Avenir Next, Avenir, Helvetica, Arial, sans-serif",
-    foreground: "#eff7f6",
-    background: "#274c77",
-    accent: "#a3cef1",
-    styleClass: "poster",
-    layout: "layout-left-rail",
-    lineColors: ["#eff7f6", "#ffb703"]
-  },
-  {
-    note: "Today's special",
-    lines: ["One bad", "Jerry"],
-    kicker: "served giant",
-    fontFamily: "Cooper Black, Georgia, serif",
-    foreground: "#3c096c",
-    background: "#ffcbf2",
-    accent: "#ff9f1c",
-    styleClass: "chunky",
-    layout: "layout-card",
-    lineColors: ["#3c096c", "#ff006e"]
-  },
-  {
-    note: "Town hall agenda",
-    lines: ["Motion:", "Jerry bad"],
-    kicker: "motion carries",
-    fontFamily: "Georgia, 'Times New Roman', serif",
-    foreground: "#2f2519",
-    background: "#e9d8a6",
-    accent: "#ae2012",
-    styleClass: "newspaper",
-    layout: "layout-top-left",
-    lineColors: ["#2f2519", "#ae2012"]
-  },
-  {
-    note: "Politely loud",
-    lines: ["Jerry is bad"],
-    kicker: "thank you",
-    fontFamily: "Futura, Trebuchet MS, Arial, sans-serif",
-    foreground: "#ffffff",
-    background: "#7209b7",
-    accent: "#4cc9f0",
-    styleClass: "neon",
-    layout: "layout-diagonal",
-    lineColors: ["#ffffff"]
-  },
-  {
-    note: "Small click",
-    lines: ["Large conclusion:", "Jerry bad"],
-    kicker: "very large",
-    fontFamily: "Optima, Candara, Segoe, sans-serif",
-    foreground: "#22223b",
-    background: "#c9ada7",
-    accent: "#f2e9e4",
-    styleClass: "poster",
-    layout: "layout-right-rail",
-    lineColors: ["#22223b", "#9a031e"]
-  },
-  {
-    note: "Caution tape",
-    lines: ["Caution:", "bad Jerry"],
-    kicker: "proceed with jokes",
-    fontFamily: "'Arial Black', Arial, sans-serif",
-    foreground: "#111",
-    background: "#ffd500",
-    accent: "#000000",
-    styleClass: "warning",
-    layout: "layout-warning-strip",
-    lineColors: ["#111111", "#d00000"]
-  },
-  {
-    note: "Final answer",
-    lines: ["Jerry is bad"],
-    kicker: "locked in",
-    fontFamily: "Impact, Haettenschweiler, 'Arial Black', sans-serif",
-    foreground: "#f8f9fa",
-    background: "#212529",
-    accent: "#f77f00",
-    styleClass: "label",
-    layout: "layout-huge",
-    lineColors: ["#f8f9fa"]
-  },
-  {
-    note: "Wizard note",
-    lines: ["Spell says", "Jerry bad"],
-    kicker: "spell checked",
-    fontFamily: "Copperplate, 'Copperplate Gothic Light', fantasy",
-    foreground: "#e0fbfc",
-    background: "#293241",
-    accent: "#ee6c4d",
-    styleClass: "royal",
-    layout: "layout-top-right",
-    lineColors: ["#e0fbfc", "#ffb703"]
-  },
-  {
-    note: "Rated",
-    lines: ["Bad", "out of ten"],
-    kicker: "Jerry edition",
-    fontFamily: "'Arial Black', Arial, sans-serif",
-    foreground: "#141414",
-    background: "#ffcad4",
-    accent: "#9d4edd",
-    styleClass: "chunky",
-    layout: "layout-bottom-right",
-    lineColors: ["#141414", "#ff006e"]
-  },
-  {
-    note: "Poem says",
-    lines: ["Roses are red", "Jerry is bad"],
-    kicker: "roses agree",
-    fontFamily: "Didot, Bodoni 72, Georgia, serif",
-    foreground: "#5f0f40",
-    background: "#ffe5ec",
-    accent: "#fb6f92",
-    styleClass: "poem",
-    layout: "layout-narrow",
-    lineColors: ["#5f0f40", "#fb6f92"]
-  },
-  {
-    note: "Nice font, tough truth",
-    lines: ["Beautifully", "bad Jerry"],
-    kicker: "the font tried",
-    fontFamily: "Avenir Next, Avenir, Helvetica, Arial, sans-serif",
-    foreground: "#073b4c",
-    background: "#caf0f8",
-    accent: "#ef476f",
-    styleClass: "poster",
-    layout: "layout-wave",
-    lineColors: ["#073b4c", "#ef476f"]
-  },
-  {
-    note: "Screen declaration",
-    lines: ["Jerry is bad"],
-    kicker: "no old button required",
-    fontFamily: "Impact, Haettenschweiler, 'Arial Black', sans-serif",
-    foreground: "#fbff12",
-    background: "#1f0322",
-    accent: "#ff206e",
-    styleClass: "neon",
-    layout: "layout-center",
-    lineColors: ["#fbff12"]
-  },
-  {
-    note: "Sticky note",
-    lines: ["Note to self:", "Jerry bad"],
-    kicker: "tiny note, huge letters",
-    fontFamily: "Chalkboard SE, Comic Sans MS, cursive",
-    foreground: "#253237",
-    background: "#c2dfe3",
-    accent: "#5c6b73",
-    styleClass: "tiny-note",
-    layout: "layout-bottom-left",
-    lineColors: ["#253237", "#d00000"]
-  },
-  {
-    note: "Inspection failed",
-    lines: ["Jerry failed", "inspection"],
-    kicker: "clipboard agrees",
-    fontFamily: "Arial Rounded MT Bold, Arial, sans-serif",
-    foreground: "#2d00f7",
-    background: "#fff3b0",
-    accent: "#ff6d00",
-    styleClass: "comic",
-    layout: "layout-top-band",
-    lineColors: ["#2d00f7", "#d00000"]
-  },
-  {
-    note: "Signed by everyone",
-    lines: ["Everyone signs:", "Jerry bad"],
-    kicker: "including the font",
-    fontFamily: "Snell Roundhand, Brush Script MT, cursive",
-    foreground: "#392f5a",
-    background: "#f7fff7",
-    accent: "#ff66b3",
-    styleClass: "serif",
-    layout: "layout-split",
-    lineColors: ["#392f5a", "#ff66b3"]
-  },
-  {
-    note: "Negative good energy",
-    lines: ["Good energy:", "negative"],
-    kicker: "Jerry math",
-    fontFamily: "Optima, Candara, Segoe, sans-serif",
-    foreground: "#fffffc",
-    background: "#2f3e46",
-    accent: "#cad2c5",
-    styleClass: "poster",
-    layout: "layout-right-rail",
-    lineColors: ["#fffffc", "#fca311"]
-  },
-  {
-    note: "The end",
-    lines: ["Jerry bad.", "The end."],
-    kicker: "curtain falls",
-    fontFamily: "Didot, Bodoni 72, Georgia, serif",
-    foreground: "#fff",
-    background: "#250902",
-    accent: "#f6aa1c",
-    styleClass: "serif",
-    layout: "layout-bottom-band",
-    lineColors: ["#ffffff", "#f6aa1c"]
-  },
-  {
-    note: "Bad idea wearing shoes",
-    lines: ["Bad idea:", "Jerry"],
-    kicker: "still PG",
-    fontFamily: "Chalkboard SE, Comic Sans MS, cursive",
-    foreground: "#2b2d42",
-    background: "#edf2f4",
-    accent: "#ef233c",
-    styleClass: "comic",
-    layout: "layout-tilt-left",
-    lineColors: ["#2b2d42", "#ef233c"]
-  },
-  {
-    note: "Coupon status",
-    lines: ["No coupon", "fixes Jerry"],
-    kicker: "not redeemable",
-    fontFamily: "'Courier New', Courier, monospace",
-    foreground: "#3a2e39",
-    background: "#f4acb7",
-    accent: "#9d8189",
-    styleClass: "receipt",
-    layout: "layout-receipt",
-    lineColors: ["#3a2e39", "#9d0208"]
-  },
-  {
-    note: "Dramatic mode",
-    lines: ["Jerry is bad"],
-    kicker: "cue tiny thunder",
-    fontFamily: "Palatino, 'Palatino Linotype', Georgia, serif",
-    foreground: "#ffe8d6",
-    background: "#6b2d5c",
-    accent: "#f4a261",
-    styleClass: "royal",
-    layout: "layout-card",
-    lineColors: ["#ffe8d6"]
-  },
-  {
-    note: "Stamp it",
-    lines: ["Jerry:", "bad"],
-    kicker: "red ink energy",
-    fontFamily: "Impact, Haettenschweiler, 'Arial Black', sans-serif",
-    foreground: "#780000",
-    background: "#fdf0d5",
-    accent: "#c1121f",
-    styleClass: "stamp",
-    layout: "layout-stamp",
-    lineColors: ["#780000", "#c1121f"]
-  },
-  {
-    note: "Not bad? no.",
-    lines: ["Jerry is", "bad at not bad"],
-    kicker: "double checked",
-    fontFamily: "Arial Rounded MT Bold, Arial, sans-serif",
-    foreground: "#fff",
-    background: "#118ab2",
-    accent: "#06d6a0",
-    styleClass: "chunky",
-    layout: "layout-left-rail",
-    lineColors: ["#ffffff", "#ffd166"]
-  },
-  {
-    note: "Public notice",
-    lines: ["Posted:", "Jerry bad"],
-    kicker: "everywhere",
-    fontFamily: "Georgia, 'Times New Roman', serif",
-    foreground: "#2f2519",
-    background: "#e9d8a6",
-    accent: "#ae2012",
-    styleClass: "newspaper",
-    layout: "layout-wide",
-    lineColors: ["#2f2519", "#ae2012"]
-  },
-  {
-    note: "Lab sample",
-    lines: ["Sample:", "bad Jerry"],
-    kicker: "clearly labeled",
-    fontFamily: "Menlo, Monaco, Consolas, monospace",
-    foreground: "#e0fbfc",
-    background: "#001219",
-    accent: "#0a9396",
-    styleClass: "arcade",
-    layout: "layout-terminal",
-    lineColors: ["#e0fbfc", "#ee9b00"]
-  },
-  {
-    note: "Royal decree",
-    lines: ["By decree:", "Jerry bad"],
-    kicker: "order of silliness",
-    fontFamily: "Palatino, 'Palatino Linotype', Georgia, serif",
-    foreground: "#f8edeb",
-    background: "#6d597a",
-    accent: "#ffb4a2",
-    styleClass: "royal",
-    layout: "layout-top-left",
-    lineColors: ["#f8edeb", "#ffcdb2"]
-  },
-  {
-    note: "Neon sign",
-    lines: ["Jerry is bad"],
-    kicker: "glowing evidence",
-    fontFamily: "Impact, Haettenschweiler, 'Arial Black', sans-serif",
-    foreground: "#f8f9fa",
-    background: "#10002b",
-    accent: "#e0aaff",
-    styleClass: "neon",
-    layout: "layout-bottom-right",
-    lineColors: ["#f8f9fa"]
-  },
-  {
-    note: "Scoreboard",
-    lines: ["Jerry: 0", "Bad: 999"],
-    kicker: "home team: truth",
-    fontFamily: "Arial Black, Arial, sans-serif",
-    foreground: "#fefae0",
-    background: "#023047",
-    accent: "#fb8500",
-    styleClass: "arcade",
-    layout: "layout-split",
-    lineColors: ["#fefae0", "#fb8500"]
-  },
-  {
-    note: "Plain and giant",
-    lines: ["Jerry is bad"],
-    kicker: "that is the page",
-    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
-    foreground: "#ffffff",
-    background: "#111111",
-    accent: "#ff3b30",
-    styleClass: "poster",
-    layout: "layout-huge",
-    lineColors: ["#ffffff"]
-  }
-].map((option) => ({ weight: 900, ...option }));
+const stage = document.querySelector("main");
+const title = document.querySelector("h1");
+const button = document.querySelector("button");
+const counter = document.querySelector("output");
 
-const stage = document.querySelector("#stage");
-const message = document.querySelector("#message");
-const fullscreenButton = document.querySelector("#fullscreenButton");
-const fullscreenButtonText = document.querySelector("#fullscreenButtonText");
-
-let deck = [];
-let currentOption = null;
-let appFullscreen = false;
-
-function shuffle(items) {
-  const shuffled = [...items];
-
-  for (let i = shuffled.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-
-  return shuffled;
+// Hand-lettered poster. Each glyph uses its own offset ink shadow.
+const letters = {
+ J:"M14 0H126V125Q126 198 59 198Q-8 198 -7 116L44 112Q43 150 58 150Q71 150 71 126V49H14Z",
+ E:"M0 0H120V47H54V75H108V118H54V148H123V195H0Z",
+ R:"M0 0H70Q137 0 137 63Q137 103 104 117L147 195H84L55 130V195H0ZM55 43V87Q84 88 84 64Q84 41 55 43Z",
+ Y:"M-4 0H55L78 69L101 0H158L105 122V195H49V123Z",
+ I:"M0 0H92V45H73V150H92V195H0V150H19V45H0Z",
+ S:"M127 50L82 63Q71 28 52 46Q42 60 80 74Q139 95 129 150Q121 201 60 199Q4 197 -5 143L41 129Q53 166 74 151Q89 137 48 121Q-9 101 0 49Q7 -2 65 -3Q116 -4 127 50Z",
+ B:"M0 0H76Q137 0 137 51Q137 82 112 93Q146 105 146 141Q146 195 78 195H0ZM55 41V76Q82 78 82 58Q82 40 55 41ZM55 116V155Q88 157 88 135Q88 115 55 116Z",
+ A:"M-3 195L42 0H119L163 195H104L99 163H59L53 195ZM69 119H90L79 54Z",
+ D:"M0 0H58Q151 0 151 96Q151 195 63 195H0ZM56 49V146Q95 147 95 96Q95 49 56 49Z"
+};
+function sticker(){
+ const glyphs = [
+  ['J',110,91,-5],['E',252,73,2],['R',389,69,-2],['R',540,74,3],['Y',681,92,7],
+  ['I',107,315,-6],['S',214,309,3],['B',381,296,-4],['A',531,285,2],['D',699,277,5]
+ ];
+ const paths = glyphs.map(([letter,x,y,r],i)=>`<path transform="translate(${x} ${y}) rotate(${r} 65 100) scale(1 ${i>6?1.13:1})" fill="${i>6?'#ffda39':'#fffbea'}" d="${letters[letter]}"/>`).join('');
+ return `<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd">
+ <defs><g id="word">${paths}</g></defs>
+ <use href="#word" x="6" y="12" stroke-width="14"/>
+ <use href="#word" stroke-width="10"/>
+ <g stroke-width="7">
+ <path fill="#ff799b" d="M68 165Q69 92 19 81Q79 84 89 19Q85 84 134 94Q79 95 68 165Z"/>
+ <path fill="#ff799b" d="M838 575Q832 528 785 527Q837 515 838 461Q844 513 888 514Q840 525 838 575Z"/>
+ <path fill="currentColor" d="M335 574Q483 515 761 547Q529 541 335 574Z M491 588Q585 551 699 565Q596 566 491 588Z"/>
+ <path fill="none" stroke-width="10" d="M69 355L25 324M58 382L13 379M61 406L35 417M810 250L859 223M827 269L880 263M839 289L864 295"/>
+ </g></g>`;
 }
 
-function nextOption() {
-  if (deck.length === 0) {
-    deck = shuffle(options);
-
-    if (currentOption && deck[0] === currentOption && deck.length > 1) {
-      [deck[0], deck[1]] = [deck[1], deck[0]];
-    }
-  }
-
-  currentOption = deck.shift();
-  return currentOption;
+const palettes = [
+ "#bbabfa #15131b #ffda39",
+ "#eef4f6 #11191c #21615b",
+ "#f7e1b5 #2b2118 #8d5524",
+ "#e9f5db #0b3954 #ff595e",
+ "#174c77 #f8fbff #ffd166",
+ "#081c15 #d8f3dc #52b788",
+ "#fff1cf #4a2618 #d4a017",
+ "#f2e9e4 #22223b #c9ada7",
+ "#1d3557 #f1faee #e63946",
+ "#94d2bd #001219 #ee9b00",
+ "#540b0e #fff #e09f3e",
+ "#03071e #caffbf #80ffdb",
+ "#f4d35e #1b1b1e #ee964b",
+ "#ffc300 #001d3d #003566",
+ "#faf3dd #191919 #c1121f",
+ "#006d77 #edf6f9 #ffddd2",
+ "#ba181b #ffffff #fdf0d5",
+ "#240046 #00f5d4 #ff006e",
+ "#e0f2fe #0f172a #0284c7",
+ "#90e0ef #03045e #00b4d8",
+ "#f8f7ff #5a189a #ffafcc",
+ "#283618 #fefae0 #dda15e",
+ "#274c77 #eff7f6 #a3cef1",
+ "#ffcbf2 #3c096c #ff9f1c",
+ "#e9d8a6 #2f2519 #ae2012",
+ "#7209b7 #ffffff #4cc9f0",
+ "#c9ada7 #22223b #f2e9e4",
+ "#ffd500 #111 #000000",
+ "#212529 #f8f9fa #f77f00",
+ "#293241 #e0fbfc #ee6c4d",
+ "#ffcad4 #141414 #9d4edd",
+ "#ffe5ec #5f0f40 #fb6f92",
+ "#caf0f8 #073b4c #ef476f",
+ "#1f0322 #fbff12 #ff206e",
+ "#c2dfe3 #253237 #5c6b73",
+ "#fff3b0 #2d00f7 #ff6d00",
+ "#f7fff7 #392f5a #ff66b3",
+ "#2f3e46 #fffffc #cad2c5",
+ "#250902 #fff #f6aa1c",
+ "#edf2f4 #2b2d42 #ef233c",
+ "#f4acb7 #3a2e39 #9d8189",
+ "#6b2d5c #ffe8d6 #f4a261",
+ "#fdf0d5 #780000 #c1121f",
+ "#118ab2 #fff #06d6a0",
+ "#e9d8a6 #2f2519 #ae2012",
+ "#001219 #e0fbfc #0a9396",
+ "#6d597a #f8edeb #ffb4a2",
+ "#10002b #f8f9fa #e0aaff",
+ "#023047 #fefae0 #fb8500",
+ "#111111 #ffffff #ff3b30",
+];
+const layouts = [
+ [["Jerry",450,258,580,260],["is",239,518,190,250],["bad",578,518,408,250]],
+ [["Jerry",449,320,792,335],["is bad",452,525,740,170]],
+ [["Jerry is",440,187,690,150],["bad",450,530,790,388]],
+ [["Jerry",327,200,520,165],["is",450,389,151,168],["bad",616,560,410,177]],
+ [["Jerry is bad",450,390,797,252]],
+ [["Jerry",450,240,678,210],["is bad",450,510,678,210]],
+ [["Jerry",450,187,690,161],["is",450,366,210,161],["bad",450,547,681,161]]
+];
+const fonts = ["Arial, sans-serif","Georgia,serif","monospace","Impact,Arial,sans-serif","Times New Roman,serif","Verdana,sans-serif","Courier New,monospace"];
+function poster(n,ink,accent,bg){
+ const layout = n%7;
+ const effect = (Math.floor(n/7)+layout*3)%7;
+ const font = fonts[(effect+layout*2)%7];
+ const angle = [0,-6,0,0,5,0,-3][effect];
+ let art = "";
+ if(effect===3) art = '<path d="M50 38H850M50 584H850M50 596H850" stroke="currentColor" stroke-width="6"/>';
+ if(effect===5) art = `<circle cx="450" cy="310" r="292" fill="${accent}" opacity=".29"/>`;
+ for(const [word,x,y,w,h] of layouts[layout]){
+   let color = ink;
+   const caps = [0,1,4,6].includes(effect);
+   const value = caps ? word.toUpperCase() : word;
+   const weight = effect===0?400:900;
+   const draw = (attrs="")=>`<text x="${x}" y="${y}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" font-family="${font}" font-size="${h}" font-weight="${weight}" ${attrs}>${value}</text>`;
+   const box = `x="${x-w/2-22}" y="${y-h*.85}" width="${w+44}" height="${h}"`;
+   if(effect===0){
+     if(!n && word==="bad") color=accent;
+     art+=`<rect ${box} rx="24" stroke="${color}" fill="none" stroke-width="11"/>`;
+   }
+   if(effect===1) for(let i=18;i>0;i-=2) art+=draw(`fill="${accent}" transform="translate(${i} ${i})"`);
+   if(effect===2){
+     art+=`<rect ${box} fill="${ink}"/>`;
+     color=bg;
+   }
+   if(effect===4) art+=draw(`stroke="${accent}" stroke-width="4" fill="none" transform="translate(9 11)"`);
+   if(effect===6) art+=draw(`fill="${accent}" style="filter:blur(12px)"`);
+   art+=draw(`fill="${effect===4?bg:color}" stroke="${color}" stroke-width="${effect===4?5:0}" font-style="${effect===3?'italic':'normal'}"`);
+ }
+ return `<g transform="rotate(${angle} 450 310)">${art}</g>`;
 }
 
-function lineColor(option, index) {
-  return option.lineColors[index % option.lineColors.length] || option.foreground;
+let index=0;
+function show(next){
+ index=(next+palettes.length)%palettes.length;
+ const [bg,ink,accent]=palettes[index].split(" ");
+ stage.style.setProperty("--bg",bg);
+ stage.style.setProperty("--ink",ink);
+ counter.innerHTML=String(index+1).padStart(2,"0")+" <i>/</i> 50";
+ title.innerHTML=`<svg aria-hidden="true" viewBox="0 0 900 620">${index?poster(index-1,ink,accent,bg):sticker()}</svg>`;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+   title.animate([{transform:"scale(.94)",opacity:.6},{transform:"scale(1)",opacity:1}],{duration:190,easing:"ease-out"});
 }
-
-function splitVisualLine(line) {
-  if (line.length <= 11) {
-    return [line];
-  }
-
-  const chunks = [];
-  const words = line.split(" ");
-  let current = "";
-
-  words.forEach((word) => {
-    const candidate = current ? `${current} ${word}` : word;
-
-    if (candidate.length <= 10) {
-      current = candidate;
-      return;
-    }
-
-    if (current) {
-      chunks.push(current);
-    }
-
-    current = word;
-  });
-
-  if (current) {
-    chunks.push(current);
-  }
-
-  return chunks;
+stage.onclick=e=>{if(!button.contains(e.target)) show(index+1)};
+document.onkeydown=e=>{
+ if(e.target===button && ["Enter"," "].includes(e.key)) return;
+ if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){
+   e.preventDefault();
+   show(index+(e.key==="ArrowLeft"?-1:1));
+ }
+};
+function syncButton(){
+ const active=document.fullscreenElement||document.webkitFullscreenElement;
+ button.querySelector("span").textContent=active?"Exit fullscreen":"Fullscreen";
+ button.setAttribute("aria-label",active?"Exit fullscreen":"Enter fullscreen");
+ button.querySelector("path").setAttribute("d",active?"M4 9H9V4 M15 4V9H20 M20 15H15V20 M9 20V15H4":"M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15");
 }
-
-function renderOption(option) {
-  const visualLines = option.lines.flatMap((line) => splitVisualLine(line));
-  const lines = visualLines
-    .map((line, index) => `<span class="core-line" style="--line-color: ${lineColor(option, index)}">${line}</span>`)
-    .join("");
-
-  message.innerHTML = `
-    <span class="side-note">${option.note}</span>
-    <span class="core" aria-label="${option.lines.join(" ")}">
-      ${lines}
-    </span>
-    <span class="kicker">${option.kicker}</span>
-  `;
-}
-
-function applyOption(option) {
-  stage.className = `stage ${option.styleClass} ${option.layout}`;
-  stage.style.setProperty("--bg", option.background);
-  stage.style.setProperty("--fg", option.foreground);
-  stage.style.setProperty("--accent", option.accent);
-  stage.style.setProperty("--font", option.fontFamily);
-  stage.style.setProperty("--weight", option.weight ?? 900);
-  renderOption(option);
-  fitMessage();
-}
-
-function fitMessage() {
-  const wrap = message.parentElement;
-  const maxWidth = wrap.clientWidth;
-  const maxHeight = wrap.clientHeight;
-  let low = 22;
-  let high = Math.min(window.innerWidth * 0.315, 285);
-  let best = low;
-  const hasFrame = stage.matches(".warning, .receipt, .stamp, .label, .tiny-note, .layout-card");
-  const widthInset = Math.max(hasFrame ? 46 : 26, maxWidth * (hasFrame ? 0.13 : 0.075));
-  const heightInset = Math.max(hasFrame ? 42 : 24, maxHeight * (hasFrame ? 0.1 : 0.065));
-
-  message.style.setProperty("--fit-size", `${low}px`);
-
-  for (let i = 0; i < 16; i += 1) {
-    const mid = (low + high) / 2;
-    message.style.setProperty("--fit-size", `${mid}px`);
-    const widestLine = Math.max(
-      ...Array.from(message.querySelectorAll(".core-line"), (line) => line.scrollWidth),
-      0
-    );
-
-    if (widestLine <= maxWidth - widthInset && message.scrollHeight <= maxHeight - heightInset) {
-      best = mid;
-      low = mid;
-    } else {
-      high = mid;
-    }
-  }
-
-  message.style.setProperty("--fit-size", `${Math.floor(best)}px`);
-}
-
-function showRandomOption() {
-  message.classList.add("is-changing");
-  applyOption(nextOption());
-
-  window.setTimeout(() => {
-    message.classList.remove("is-changing");
-  }, 120);
-}
-
-function isAdvanceKey(event) {
-  return event.key === "Enter" || event.key === " " || event.key === "Space" || event.key === "Spacebar";
-}
-
-function updateFullscreenButton() {
-  const isFullscreen = document.fullscreenElement === stage || appFullscreen;
-  document.documentElement.classList.toggle("app-fullscreen", appFullscreen && document.fullscreenElement !== stage);
-  fullscreenButton.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
-  fullscreenButton.classList.toggle("is-fullscreen", isFullscreen);
-  fullscreenButtonText.textContent = isFullscreen ? "Exit" : "Full";
-  window.setTimeout(fitMessage, 80);
-}
-
-async function toggleFullscreen() {
-  try {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-      appFullscreen = false;
-    } else if (stage.requestFullscreen) {
-      await stage.requestFullscreen({ navigationUI: "hide" });
-      appFullscreen = false;
-    } else if (stage.webkitRequestFullscreen) {
-      stage.webkitRequestFullscreen();
-      appFullscreen = false;
-    } else {
-      appFullscreen = !appFullscreen;
-    }
-  } catch {
-    appFullscreen = !appFullscreen;
-  }
-
-  updateFullscreenButton();
-}
-
-document.addEventListener("click", (event) => {
-  if (event.target.closest(".fullscreen-button")) {
-    return;
-  }
-
-  showRandomOption();
-});
-
-fullscreenButton.addEventListener("click", async (event) => {
-  event.stopPropagation();
-  await toggleFullscreen();
-  stage.focus({ preventScroll: true });
-});
-
-document.addEventListener("fullscreenchange", updateFullscreenButton);
-
-window.addEventListener(
-  "keydown",
-  (event) => {
-    if (isAdvanceKey(event)) {
-      event.preventDefault();
-      showRandomOption();
-    }
-  },
-  { capture: true }
-);
-
-window.addEventListener("resize", fitMessage);
-
-applyOption(nextOption());
-updateFullscreenButton();
-stage.focus({ preventScroll: true });
+button.onclick=async()=>{
+ try{
+   if(document.fullscreenElement||document.webkitFullscreenElement)
+     await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   else await (stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage);
+   button.blur();
+ }catch{
+   button.querySelector("span").textContent="Fullscreen unavailable";
+   setTimeout(syncButton,2000);
+ }
+};
+document.addEventListener("fullscreenchange",syncButton);
+document.addEventListener("webkitfullscreenchange",syncButton);
+show(0);
