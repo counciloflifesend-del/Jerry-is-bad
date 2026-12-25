@@ -267,7 +267,7 @@ const tiles=document.querySelector("#tiles");
 const error=challenge.querySelector('[role=alert]');
 const reject=()=>{start.querySelector("p").textContent="You’re not human."};
 const reminder=setTimeout(reject,4500);
-gate.onclick=e=>{if(!start.hidden && !e.target.closest("label")) reject()};
+gate.onclick=e=>{if(!check.disabled && !start.hidden && !e.target.closest("label")) reject()};
 
 // Render the pictures at tiny resolution before enlarging them in the grid.
 const choices=[
@@ -320,6 +320,7 @@ function shuffle(){
 check.checked=false;
 check.onchange=()=>{
  if(!check.checked)return;
+ check.checked=false;
  clearTimeout(reminder);
  start.hidden=true;
  challenge.hidden=false;
@@ -329,12 +330,19 @@ document.querySelector("#reload").onclick=shuffle;
 document.querySelector("#verify").onclick=()=>{
  const valid=[...tiles.children].every(tile=>
    (tile.getAttribute("aria-pressed")==="true")===tile.getAttribute("aria-label").startsWith("Jerry"));
- if(!valid||!check.checked){
+ if(!valid||challenge.hidden){
   error.textContent="You’re not human. Try again.";
   return;
  }
- gate.remove();
- stage.hidden=false;
- show(0);
+ challenge.hidden=true;
+ check.checked=true;
+ check.disabled=true;
+ start.querySelector("p").textContent="";
+ start.hidden=false;
+ setTimeout(()=>{
+  gate.remove();
+  stage.hidden=false;
+  show(0);
+ },850);
 };
 
