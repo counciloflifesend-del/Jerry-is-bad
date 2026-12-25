@@ -212,8 +212,9 @@ function special(n){
 
 // Preserve layout indices while skipping similar color and type treatments.
 const omitted = new Set([26,29,34,40,44]);
-const deck=palettes.map((colors,i)=>({colors:colors.split(" "),i})).filter(({i})=>!omitted.has(i));
-specials.forEach((colors,n)=>deck.splice(3+n*9,0,{colors,n}));
+const sequence=palettes.map((colors,i)=>({colors:colors.split(" "),i})).filter(({i})=>!omitted.has(i));
+specials.forEach((colors,n)=>sequence.splice(3+n*9,0,{colors,n}));
+const deck=sequence.filter(({i})=>i!==11 && i!==39);
 let index=0, advances=0;
 function show(next){
  index=(next+deck.length)%deck.length;
