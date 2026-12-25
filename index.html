@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jerry is bad</title>
 <link rel="stylesheet" href="styles.css">
-<main>
+<main hidden>
   <output aria-live="polite"></output>
   <button aria-label="Enter fullscreen">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/></svg>
@@ -13,5 +13,19 @@
   <h1 aria-label="Jerry is bad"></h1>
   <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l13 5-6 2-2 6z M5 5L3 3 M10 4V1 M4 10H1 M6 14l-2 2 M14 6l2-2"/></svg>Click anywhere to continue</footer>
 </main>
+<section id="gate" aria-label="Jerry check">
+ <div id="start">
+  <label><input type="checkbox" autocomplete="off"><span>Prove you’re human by confirming <b>Jerry is bad.</b></span>
+   <small><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#3779df"/><path d="M9 24L27 12Q38 15 39 23V34H9Z" fill="#ffca39"/><path d="M9 24L27 12Q38 15 39 23Z" fill="#ffed92"/><path fill="#cf8014" d="M17 29a2 2 0 1 0 .1 0M29 25a3 3 0 1 0 .1 0M27 17a2 1 0 1 0 .1 0"/></svg>JerryCheck<br>HTML</small>
+  </label>
+  <p role="status"></p>
+ </div>
+ <div id="challenge" hidden>
+  <header>Select all images with<strong>Jerry Mouse</strong>Click verify once you’ve selected them all.</header>
+  <div id="tiles"></div>
+  <div role="alert"></div>
+  <nav><button id="reload" aria-label="Shuffle pictures">↻</button>JerryCheck · HTML<button id="verify">Verify</button></nav>
+ </div>
+</section>
 <script src="app.js"></script>
 </html>

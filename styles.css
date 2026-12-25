@@ -10,11 +10,11 @@ main:before{
  content:"";position:absolute;inset:0;opacity:.075;pointer-events:none;
  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.95' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
-output,button,footer{position:absolute;display:flex;align-items:center;gap:10px}
-output,button{top:min(3.5vh,32px);height:46px}
+output,main button,footer{position:absolute;display:flex;align-items:center;gap:10px}
+output,main button{top:min(3.5vh,32px);height:46px}
 output{left:var(--edge);font:bold 16px monospace;letter-spacing:1px}
 output i{opacity:.5;font-style:normal}
-button{
+main button{
  right:var(--edge);border-radius:40px;padding:0 20px;cursor:pointer;
  color:inherit;font:inherit;overflow:hidden;backdrop-filter:blur(16px) saturate(150%);
  background:linear-gradient(145deg,#ffffff59,#ffffff13 60%,#ffffff38);
@@ -22,14 +22,51 @@ button{
  box-shadow:inset 0 2px 3px #ffffff73,inset 0 -2px 4px #41347223,0 5px 16px #23154022;
  transition:transform .35s cubic-bezier(.2,1.8,.4,1);
 }
-button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8,transparent 70%);transform:translateX(-110%)}
-button:hover:before{transform:translateX(110%);transition:.65s}
-button:hover{transform:translateY(-2px) scale(1.06)}
-button:hover svg{transform:scale(1.25)}
-button:active{transform:scale(.95)}
-button svg,footer svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.3s}
+main button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8,transparent 70%);transform:translateX(-110%)}
+main button:hover:before{transform:translateX(110%);transition:.65s}
+main button:hover{transform:translateY(-2px) scale(1.06)}
+main button:hover svg{transform:scale(1.25)}
+main button:active{transform:scale(.95)}
+main button svg,footer svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.3s}
 footer{bottom:min(5vh,44px);letter-spacing:.1px}
 h1{width:min(97vw,107vh);width:min(97vw,107dvh);pointer-events:none}
 h1 svg{display:block;width:100%}
-@media(max-height:500px){h1{width:min(95vw,92dvh)}button,output{height:35px}footer{bottom:2vh}}
-@media(prefers-reduced-motion:reduce){*,button:hover:before{transition:none!important}}
+@media(max-height:500px){h1{width:min(95vw,92dvh)}main button,output{height:35px}footer{bottom:2vh}}
+@media(prefers-reduced-motion:reduce){*,main button:hover:before{transition:none!important}}
+
+[hidden]{display:none!important}
+#gate{
+ min-height:100dvh;display:grid;place-items:center;background:#f6f7f9;
+ font:15px Arial,sans-serif;color:#232529;padding:10px;
+}
+#start{position:relative}
+#start label,#challenge{
+ background:white;border:1px solid #c9cdd4;border-radius:4px;
+ box-shadow:0 2px 5px #20212417;
+}
+#start label{
+ cursor:pointer;display:flex;align-items:center;gap:15px;
+ width:min(362px,94vw);padding:13px 14px;line-height:1.45;
+}
+#start input{appearance:none;flex:none;width:29px;height:29px;border:2px solid #666c76;border-radius:3px;cursor:pointer;margin:0}
+#start input:hover{border-color:#3977df;box-shadow:0 0 0 6px #3977df14}
+#start small{font-size:10px;color:#586477;line-height:1.3;text-align:center;flex:none}
+#start svg{display:block;margin:0 auto 4px;width:42px}
+#start p{position:absolute;text-align:center;width:100%;margin:14px 0}
+#gate [role]{color:#b12523;font-size:14px;text-align:center}
+#challenge{width:min(410px,94vw,65dvh + 70px);padding:7px;box-shadow:0 6px 24px #19244024}
+#challenge header{background:#3978df;color:white;padding:17px;font-size:14px}
+#challenge strong{display:block;font-size:30px;margin:3px 0}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+#gate button{border:0;padding:0;cursor:pointer;background:white}
+#tiles button{position:relative;aspect-ratio:1;overflow:hidden}
+#tiles canvas{display:block;width:100%;filter:blur(6px);transform:scale(1.12)}
+#tiles [aria-pressed=true] canvas{transform:scale(.76);filter:blur(5px)}
+#tiles [aria-pressed=true]:after{
+ content:"✓";position:absolute;top:2px;left:2px;background:#286cd6;color:white;
+ border-radius:50%;width:26px;line-height:26px;font:bold 18px/26px Arial;
+}
+#challenge nav{margin-top:8px;border-top:1px solid #ddd;padding:9px 4px 2px;display:flex;align-items:center;justify-content:space-between;color:#606876;font-size:11px}
+#gate #reload{font-size:30px;color:#616773;width:39px}
+#gate #verify{background:#316fd2;color:white;text-transform:uppercase;padding:13px 22px;border-radius:2px;font-weight:bold}
+#gate button:focus-visible{outline:3px solid #142451;outline-offset:-3px;z-index:2}
