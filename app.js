@@ -191,9 +191,10 @@ function special(n){
  ${label(punch,450,576,39,punch.length*24,"monospace")}`;
 }
 
-// Insert a special at positions 4, 10, 16, ... without changing the original sequence.
-const deck=palettes.map((colors,i)=>({colors:colors.split(" "),i}));
-specials.forEach((colors,n)=>deck.splice(3+n*6,0,{colors,n}));
+// Preserve layout indices while skipping similar color and type treatments.
+const omitted = new Set([26,29,34,40,44]);
+const deck=palettes.map((colors,i)=>({colors:colors.split(" "),i})).filter(({i})=>!omitted.has(i));
+specials.forEach((colors,n)=>deck.splice(3+Math.floor(n*5.5),0,{colors,n}));
 let index=0, advances=0;
 function show(next){
  index=(next+deck.length)%deck.length;
