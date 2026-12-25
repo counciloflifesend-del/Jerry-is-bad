@@ -333,7 +333,30 @@ const reminder=setTimeout(reject,4500);
 gate.onclick=e=>{if(!check.disabled && !start.hidden && !e.target.closest("label")) reject()};
 
 // Render the pictures at tiny resolution before enlarging them in the grid.
+function tileArt(markup){
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 100 100">${markup}</svg>`;
+ return "data:image/svg+xml,"+encodeURIComponent(svg);
+}
+function tomFace(sleeping){
+ const half=`<path fill="#576882" d="M50 21L31 24 4 2 11 49 2 55 12 57 4 64 20 65Q29 91 50 91"/>
+ <path fill="#ffb3a9" d="M12 14L30 31 17 42Z"/>
+ <ellipse fill="#fff" cx="37" cy="65" rx="20" ry="13"/>
+ ${sleeping?'<path d="M23 44Q35 55 46 42" fill="none" stroke="#171927" stroke-width="5"/>':
+ '<ellipse fill="#ffeb79" cx="37" cy="43" rx="10" ry="17"/><ellipse fill="#164438" cx="41" cy="46" rx="5" ry="12"/>'}`;
+ return tileArt(half+'<g transform="translate(100) scale(-1 1)">'+half+'</g><path d="M40 57Q50 52 60 57L50 65Z" fill="#161617"/>');
+}
+const cheeseWheel=tileArt('<ellipse cx="50" cy="60" rx="46" ry="29" fill="#d26e29"/><ellipse cx="50" cy="42" rx="46" ry="30" fill="#ffe379"/><path d="M50 42L85 22 100 54Z" fill="#f99d1a"/>');
+const cheeseBlock=tileArt('<path fill="#fcad17" d="M9 32L70 36V88L9 78Z"/><path fill="#ffeb89" d="M9 32L32 10 94 16 70 36Z"/><path fill="#e17e00" d="M70 36L94 16V61L70 88Z"/><g fill="#a55812"><circle cx="26" cy="48" r="9"/><circle cx="52" cy="66" r="11"/></g>');
 const choices=[
+ ["Tom sleeping",tomFace(true),0,0,16,16,"#ddae86"],
+ ["Tom watching",tomFace(false),-2,-1,20,20,"#93c97a"],
+ ["Tom waving",tom,-1,0,20,32,"#e6b5d4",true],
+ ["Jerry winking",tileArt(`<g transform="translate(50 51) scale(.29)">${portrait(1)}</g>`),0,0,16,16,"#439da9"],
+ ["Jerry in sunglasses",tileArt(`<g transform="translate(50 52) scale(.34)">${portrait(5)}</g>`),0,0,16,16,"#fff2bf"],
+ ["Jerry wearing a crown",tileArt(`<g transform="translate(50 58) scale(.29)">${portrait(8)}</g>`),0,0,16,16,"#812d42"],
+ ["Cheese wheel",cheeseWheel,0,0,16,16,"#326496"],
+ ["Cheese block",cheeseBlock,1,1,14,14,"#498e70"],
+ ["Cheese stack",tileArt('<path d="M5 73L68 47 99 68 34 98Z" fill="#ff9911"/><path d="M5 48L68 22 99 43 34 73Z" fill="#ffd13a"/><path d="M5 26L68 0 99 21 34 51Z" fill="#fff380"/>'),0,0,16,16,"#64384a"],
  ["Jerry smiling",jerry,0,0,16,21,"#42768f"],
  ["Tom running",tom,2,-1,12,19,"#f3c45a"],
  ["Tom close up",tom,-2,-6,29,45,"#bfa297"],
@@ -347,7 +370,19 @@ const choices=[
 function shuffle(){
  error.textContent="";
  tiles.replaceChildren();
- const pool=choices.slice();
+ // Keep all three subjects in every grid while varying the answer count.
+ const pool=[];
+ for(const subject of ["Jerry","Tom","Cheese"]){
+  const group=choices.filter(([name])=>name.startsWith(subject));
+  const count=subject==="Cheese"?9-pool.length:2+Math.floor(Math.random()*3);
+  for(let i=0;i<Math.min(count,group.length);i++){
+   pool.push(group.splice(Math.floor(Math.random()*group.length),1)[0]);
+  }
+ }
+ while(pool.length<9){
+  const unused=choices.filter(item=>!pool.includes(item) && !item[0].startsWith("Cheese"));
+  pool.push(unused[Math.floor(Math.random()*unused.length)]);
+ }
  while(pool.length){
   const [alt,src,x,y,w,h,bg,flip]=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
   const tile=document.createElement("button");
@@ -385,9 +420,15 @@ check.onchange=()=>{
  if(!check.checked)return;
  check.checked=false;
  clearTimeout(reminder);
- start.hidden=true;
- challenge.hidden=false;
- shuffle();
+ check.disabled=true;
+ start.querySelector("p").textContent="";
+ start.setAttribute("aria-busy","true");
+ setTimeout(()=>{
+  start.hidden=true;
+  start.removeAttribute("aria-busy");
+  challenge.hidden=false;
+  shuffle();
+ },3000);
 };
 document.querySelector("#reload").onclick=shuffle;
 document.querySelector("#verify").onclick=()=>{

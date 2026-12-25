@@ -93,3 +93,12 @@ h1 svg{display:block;width:100%}
  #full span{display:none}
  #full{width:60px}
 }
+#start[aria-busy] .box::after{
+ content:"";grid-area:1/1;border:3px solid #d4e4ff;
+ border-top-color:#316fd2;border-right-color:#316fd2;border-radius:50%;
+ animation:checking .85s linear infinite;
+}
+@keyframes checking{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ #start[aria-busy] .box::after{animation:none}
+}
