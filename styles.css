@@ -10,12 +10,12 @@ main:before{
  content:"";position:absolute;inset:0;opacity:.075;pointer-events:none;
  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.95' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
-output,main button,footer{position:absolute;display:flex;align-items:center;gap:10px}
-output,main button{top:min(3.5vh,32px);height:46px}
+output,.controls,footer{position:absolute;display:flex;align-items:center;gap:10px}
+output,.controls{top:min(3.5vh,32px);height:46px}
 output{left:var(--edge);font:bold 16px monospace;letter-spacing:1px}
 output i{opacity:.5;font-style:normal}
 main button{
- right:var(--edge);border-radius:40px;padding:0 20px;cursor:pointer;
+ position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:100%;border-radius:40px;padding:0 20px;cursor:pointer;
  color:inherit;font:inherit;overflow:hidden;backdrop-filter:blur(16px) saturate(150%);
  background:linear-gradient(145deg,#ffffff59,#ffffff13 60%,#ffffff38);
  border:1px solid #ffffff94;
@@ -31,7 +31,7 @@ main button svg,footer svg{width:19px;fill:none;stroke:currentColor;stroke-width
 footer{bottom:min(5vh,44px);letter-spacing:.1px}
 h1{width:min(97vw,107vh);width:min(97vw,107dvh);pointer-events:none}
 h1 svg{display:block;width:100%}
-@media(max-height:500px){h1{width:min(95vw,92dvh)}main button,output{height:35px}footer{bottom:2vh}}
+@media(max-height:500px){h1{width:min(95vw,92dvh)}.controls,output{height:38px}footer{bottom:2vh}}
 @media(prefers-reduced-motion:reduce){*,main button:hover:before{transition:none!important}}
 
 [hidden]{display:none!important}
@@ -60,8 +60,8 @@ h1 svg{display:block;width:100%}
 #tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
 #gate button{border:0;padding:0;cursor:pointer;background:white}
 #tiles button{position:relative;aspect-ratio:1;overflow:hidden}
-#tiles canvas{display:block;width:100%;filter:blur(4px);transform:scale(1.12)}
-#tiles [aria-pressed=true] canvas{transform:scale(.76);filter:blur(3px)}
+#tiles canvas{display:block;width:100%;filter:blur(2.6px);transform:scale(1.12)}
+#tiles [aria-pressed=true] canvas{transform:scale(.76);filter:blur(2px)}
 #tiles [aria-pressed=true]:after{
  content:"✓";position:absolute;top:2px;left:2px;background:#286cd6;color:white;
  border-radius:50%;width:26px;line-height:26px;font:bold 18px/26px Arial;
@@ -80,3 +80,16 @@ h1 svg{display:block;width:100%}
  .box input:checked+svg path{animation:drawCheck .42s ease-out both}
 }
 @keyframes drawCheck{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.controls{right:var(--edge)}
+.controls button:not(#full){padding:0;width:41px;height:41px}
+#mix[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+.immersive .controls button:not(#full){display:none}
+@media(max-width:440px){
+ .controls{gap:6px}
+ #full{padding:0 12px;font-size:13px;gap:6px}
+ output{font-size:13px;gap:5px}
+}
+@media(max-width:355px){
+ #full span{display:none}
+ #full{width:60px}
+}

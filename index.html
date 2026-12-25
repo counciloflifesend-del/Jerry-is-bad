@@ -6,10 +6,18 @@
 <link rel="stylesheet" href="styles.css">
 <main hidden>
   <output aria-live="polite"></output>
-  <button aria-label="Enter fullscreen">
+  <div class="controls">
+  <button id="mix" aria-pressed="false" aria-label="Shuffle" title="Shuffle (S)" aria-keyshortcuts="S">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg>
+  </button>
+  <button id="download" aria-label="Download wallpaper" title="Download wallpaper (D)" aria-keyshortcuts="D">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+  </button>
+  <button id="full" title="Toggle fullscreen (F)" aria-keyshortcuts="F" aria-label="Enter fullscreen">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/></svg>
     <span>Fullscreen</span>
   </button>
+  </div>
   <h1 aria-label="Jerry is bad"></h1>
   <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l13 5-6 2-2 6z M5 5L3 3 M10 4V1 M4 10H1 M6 14l-2 2 M14 6l2-2"/></svg>Click anywhere to continue</footer>
 </main>
